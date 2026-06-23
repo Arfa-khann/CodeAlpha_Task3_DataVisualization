@@ -51,6 +51,13 @@ cols = ["revenue", "profit", "net_revenue"]
 sns.heatmap(df[cols].corr(), annot=True, cmap="coolwarm")
 plt.title("Revenue, Profit & Net Revenue Correlation")
 plt.show()
+df.groupby("order_date")["revenue"].sum().plot()
+plt.title("Revenue Over Time")
+plt.show()
+
+df["payment_method"].value_counts().plot.pie(autopct="%1.1f%%")
+plt.title("Payment Method Distribution")
+plt.show()
 
 # Insights........
 # 1. Which region has highest revenue?
